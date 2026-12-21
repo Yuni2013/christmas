@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>산타 과학수사대</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: #101827;
+  color: #e5eaf3;
+  font-family: Arial, "Malgun Gothic", sans-serif;
+  line-height: 1.65;
+}
+
+.container {
+  max-width: 1050px;
+  margin: auto;
+}
+
+header {
+  padding: 35px 25px;
+  text-align: center;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #a71930, #e63946);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  margin-bottom: 25px;
+}
+
+header h1 {
+  margin: 0;
+  color: white;
+  font-size: 32px;
+}
+
+header p {
+  margin: 10px 0 0;
+  color: #ffe8e8;
+}
+
+.card {
+  background: #1c293b;
+  border: 1px solid #34445c;
+  border-radius: 16px;
+  padding: 23px;
+  margin-bottom: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.card h2 {
+  color: #f6ca67;
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 22px;
+}
+
+.card h3 {
+  color: #f6ca67;
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.description {
+  color: #b9c5d6;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.input-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 13px;
+  margin: 15px 0;
+}
+
+.input-box {
+  background: #26364b;
+  padding: 13px;
+  border-radius: 10px;
+}
+
+.input-box label {
+  display: block;
+  font-size: 13px;
+  color: #cbd5e1;
+  margin-bottom: 7px;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #536780;
+  border-radius: 7px;
+  background: #111d2d;
+  color: white;
+  font-size: 16px;
+}
+
+.input-box input:focus {
+  outline: 2px solid #e8b94e;
+  border-color: #e8b94e;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.result {
+  background: #26364b;
+  border-radius: 10px;
+  padding: 14px;
+  min-width: 0;
+}
+
+.result .label {
+  color: #aebed1;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.result .value {
+  color: #f6ca67;
+  font-size: 19px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.formula {
+  margin-top: 12px;
+  padding: 12px;
+  background: #142235;
+  border-left: 3px solid #e8b94e;
+  border-radius: 5px;
+  color: #b9c9dc;
+  font-size: 13px;
+}
+
+.comparison {
+  color: #dce7f5;
+  background: #26364b;
+  border-radius: 9px;
+  padding: 13px;
+  margin-top: 12px;
+}
+
+.highlight {
+  color: #f6ca67;
+  font-weight: bold;
+}
+
+.law {
+  background: #26364b;
+  border-left: 4px solid #e8b94e;
+  padding: 14px;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+
+.law strong {
+  color: #f6ca67;
+}
+
+.notice {
+  color: #aebed1;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+footer {
+  text-align: center;
+  color: #8292a8;
+  font-size: 12px;
+  padding: 25px 0;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 12px;
+  }
+
+  header h1 {
+    font-size: 25px;
+  }
+
+  .card {
+    padding: 17px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <h1>🎅 산타 과학수사대</h1>
+  <p>산타의 크리스마스 배송은 과연 과학적으로 가능할까?</p>
+</header>
+
+<!-- 1. 이동 거리 -->
+<section class="card">
+  <h2>1. 산타의 이동 거리와 속도</h2>
+  <p class="description">
+    전 세계 모든 가정에 선물을 하나씩 전달한다고 가정한다.
+  </p>
+
+  <div class="input-grid">
+    <div class="input-box">
+      <label for="distance">집 사이 평균 거리 (km)</label>
+      <input id="distance" type="number" min="0" step="any" value="1">
+    </div>
+  </div>
+
+  <div class="result-grid">
+    <div class="result">
+      <div class="label">배송해야 할 가정 수</div>
+      <div class="value" id="homes">-</div>
+    </div>
+    <div class="result">
+      <div class="label">총 이동 거리</div>
+      <div class="value" id="totalDistance">-</div>
+    </div>
+    <div class="result">
+      <div class="label">필요한 평균 속도</div>
+      <div class="value" id="speed">-</div>
+    </div>
+    <div class="result">
+      <div class="label">집 한 곳에 머무를 수 있는 시간</div>
+      <div class="value" id="timePerHome">-</div>
+    </div>
+  </div>
+
+  <div class="formula">
+    평균 속도 = 총 이동 거리 ÷ 24시간
+  </div>
+</section>
+
+<!-- 2. 선물 무게 -->
+<section class="card">
+  <h2>2. 선물의 총무게와 부피</h2>
+  <p class="description">
+    모든 가정에 같은 무게와 밀도의 선물 하나씩을 전달한다고 가정한다.
+  </p>
+
+  <div class="input-grid">
+    <div class="input-box">
+      <label for="giftWeight">선물 하나의 무게 (kg)</label>
+      <input id="giftWeight" type="number" min="0" step="any" value="1">
+    </div>
+    <div class="input-box">
+      <label for="giftDensity">선물의 평균 밀도 (kg/m³)</label>
+      <input id="giftDensity" type="number" min="0.001" step="any" value="200">
+    </div>
+  </div>
+
+  <div class="result-grid">
+    <div class="result">
+      <div class="label">선물 총무게</div>
+      <div class="value" id="weight">-</div>
+    </div>
+    <div class="result">
+      <div class="label">선물 총부피</div>
+      <div class="value" id="volume">-</div>
+    </div>
+    <div class="result">
+      <div class="label">20톤 트럭 기준</div>
+      <div class="value" id="truckComparison">-</div>
+    </div>
+    <div class="result">
+      <div class="label">40피트 컨테이너 기준</div>
+      <div class="value" id="containerComparison">-</div>
+    </div>
+    <div class="result">
+      <div class="label">수영장 기준</div>
+      <div class="value" id="poolComparison">-</div>
+    </div>
+  </div>
+
+  <div class="formula">
+    총무게 = 선물 하나의 무게 × 전체 가정 수<br>
+    총부피 = 총무게 ÷ 선물의 평균 밀도
+  </div>
+</section>
+
+<!-- 3. 루돌프 -->
+<section class="card">
+  <h2>3. 루돌프가 감당해야 하는 힘</h2>
+  <p class="description">
+    선물의 무게를 루돌프들이 균등하게 나누어 지탱한다고 가정한다.
+  </p>
+
+  <div class="input-grid">
+    <div class="input-box">
+      <label for="reindeer">루돌프 수 (마리)</label>
+      <input id="reindeer" type="number" min="1" step="1" value="9">
+    </div>
+  </div>
+
+  <div class="result-grid">
+    <div class="result">
+      <div class="label">선물에 작용하는 중력</div>
+      <div class="value" id="force">-</div>
+    </div>
+    <div class="result">
+      <div class="label">루돌프 한 마리당 부담하는 힘</div>
+      <div class="value" id="perReindeer">-</div>
+    </div>
+    <div class="result">
+      <div class="label">코끼리 무게로 환산</div>
+      <div class="value" id="elephantComparison">-</div>
+    </div>
+  </div>
+
+  <div class="formula">
+    중력 = 질량 × 중력가속도<br>
+    루돌프 한 마리당 힘 = 전체 중력 ÷ 루돌프 수
+  </div>
+
+  <p class="notice">
+    코끼리 비교는 무게에 따른 질량 환산일 뿐, 실제 코끼리의 운반 능력을 뜻하지 않는다.
+    산타와 썰매의 무게는 포함하지 않았다.
+  </p>
+</section>
+
+<!-- 4. 정지 -->
+<section class="card">
+  <h2>4. 산타가 갑자기 멈춘다면?</h2>
+  <p class="description">
+    이동 중인 선물의 질량이 정해진 시간 동안 일정하게 감속한다고 가정한다.
+  </p>
+
+  <div class="input-grid">
+    <div class="input-box">
+      <label for="stopTime">정지하는 데 걸리는 시간 (초)</label>
+      <input id="stopTime" type="number" min="0.001" step="any" value="1">
+    </div>
+  </div>
+
+  <div class="result-grid">
+    <div class="result">
+      <div class="label">평균 감속도</div>
+      <div class="value" id="accel">-</div>
+    </div>
+    <div class="result">
+      <div class="label">중력가속도 대비</div>
+      <div class="value" id="gForce">-</div>
+    </div>
+    <div class="result">
+      <div class="label">선물의 운동에너지</div>
+      <div class="value" id="kineticEnergy">-</div>
+    </div>
+    <div class="result">
+      <div class="label">TNT 에너지 환산</div>
+      <div class="value" id="tnt">-</div>
+    </div>
+    <div class="result">
+      <div class="label">평균 제동력</div>
+      <div class="value" id="brakingForce">-</div>
+    </div>
+  </div>
+
+  <div class="formula">
+    평균 감속도 = 속도 ÷ 정지 시간<br>
+    운동에너지 = ½ × 질량 × 속도²<br>
+    평균 제동력 = 질량 × 평균 감속도
+  </div>
+
+  <p class="notice">
+    TNT 환산은 에너지의 크기를 비교한 것이다. 실제 폭발이 일어난다는 뜻은 아니다.
+  </p>
+</section>
+
+<!-- 5. 소리와 속도 -->
+<section class="card">
+  <h2>5. 산타의 속도와 소리</h2>
+  <p class="description">
+    산타가 이동하는 속도를 빛의 속도, 음속, 전투기 속도와 비교한다.
+  </p>
+
+  <div class="result-grid">
+    <div class="result">
+      <div class="label">음속 대비 속도</div>
+      <div class="value" id="mach">-</div>
+    </div>
+    <div class="result">
+      <div class="label">전투기 속도 대비</div>
+      <div class="value" id="fighterRatio">-</div>
+    </div>
+    <div class="result">
+      <div class="label">빛의 속도 대비</div>
+      <div class="value" id="lightRatio">-</div>
+    </div>
+  </div>
+
+  <div class="comparison" id="soundResult">
+    계산 중...
+  </div>
+
+  <p class="notice">
+    음속과의 비율은 해수면 부근의 음속을 기준으로 한 단순 비교다.
+    실제 충격파의 소음 크기(dB)는 대기 상태와 물체의 형태, 에너지 전달 방식 등이 필요하므로
+    여기서는 계산하지 않는다.
+  </p>
+</section>
+
+<!-- 6. 배송 -->
+<section class="card">
+  <h2>6. 배송 작업량</h2>
+  <p class="description">
+    24시간 동안 모든 가정에 선물 하나씩 전달해야 한다.
+  </p>
+
+  <div class="result-grid">
+    <div class="result">
+      <div class="label">초당 배송해야 하는 선물</div>
+      <div class="value" id="giftsPerSecond">-</div>
+    </div>
+    <div class="result">
+      <div class="label">분당 배송해야 하는 선물</div>
+      <div class="value" id="giftsPerMinute">-</div>
+    </div>
+    <div class="result">
+      <div class="label">집 한 곳당 배송 시간</div>
+      <div class="value" id="deliveryTime">-</div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. 생산 -->
+<section class="card">
+  <h2>7. 선물 생산량</h2>
+  <p class="description">
+    산타가 1년 동안 선물을 준비한다고 가정한다.
+  </p>
+
+  <div class="input-grid">
+    <div class="input-box">
+      <label for="productionDays">선물 생산 기간 (일)</label>
+      <input id="productionDays" type="number" min="1" step="1" value="365">
+    </div>
+  </div>
+
+  <div class="result-grid">
+    <div class="result">
+      <div class="label">하루에 생산해야 하는 선물</div>
+      <div class="value" id="giftsPerDay">-</div>
+    </div>
+    <div class="result">
+      <div class="label">초당 생산해야 하는 선물</div>
+      <div class="value" id="productionPerSecond">-</div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. 포장지 -->
+<section class="card">
+  <h2>8. 포장지의 총면적과 무게</h2>
+  <p class="description">
+    선물 하나를 포장하는 데 필요한 포장지 면적과 무게가 모두 동일하다고 가정한다.
+  </p>
+
+  <div class="input-grid">
+    <div class="input-box">
+      <label for="paperArea">선물 하나당 포장지 면적 (m²)</label>
+      <input id="paperArea" type="number" min="0" step="any" value="0.5">
+    </div>
+    <div class="input-box">
+      <label for="paperDensity">포장지의 단위면적당 무게 (g/m²)</label>
+      <input id="paperDensity" type="number" min="0" step="any" value="80">
+    </div>
+  </div>
+
+  <div class="result-grid">
+    <div class="result">
+      <div class="label">포장지 총면적</div>
+      <div class="value" id="paperTotalArea">-</div>
+    </div>
+    <div class="result">
+      <div class="label">포장지 총무게</div>
+      <div class="value" id="paperTotalMass">-</div>
+    </div>
+  </div>
+
+  <div class="comparison" id="paperComparison">
+    여의도 면적과 비교하는 중...
+  </div>
+
+  <div class="formula">
+    포장지 총면적 = 선물 수 × 선물 하나당 포장지 면적<br>
+    포장지 총무게 = 총면적 × 단위면적당 무게
+  </div>
+</section>
+
+<!-- 9. 간식 -->
+<section class="card">
+  <h2>9. 산타가 먹을 간식</h2>
+  <p class="description">
+    모든 가정에서 쿠키와 우유를 제공한다고 가정한다.
+  </p>
+
+  <div class="input-grid">
+    <div class="input-box">
+      <label for="cookiesPerHome">집 한 곳당 쿠키 개수</label>
+      <input id="cookiesPerHome" type="number" min="0" step="any" value="2">
+    </div>
+    <div class="input-box">
+      <label for="cookieCalories">쿠키 하나의 열량 (kcal)</label>
+      <input id="cookieCalories" type="number" min="0" step="any" value="70">
+    </div>
+    <div class="input-box">
+      <label for="milkPerHome">집 한 곳당 우유 (mL)</label>
+      <input id="milkPerHome" type="number" min="0" step="any" value="200">
+    </div>
+    <div class="input-box">
+      <label for="milkCalories">우유 100mL당 열량 (kcal)</label>
+      <input id="milkCalories" type="number" min="0" step="any" value="62">
+    </div>
+  </div>
+
+  <div class="result-grid">
+    <div class="result">
+      <div class="label">쿠키 총개수</div>
+      <div class="value" id="totalCookies">-</div>
+    </div>
+    <div class="result">
+      <div class="label">우유 총량</div>
+      <div class="value" id="totalMilk">-</div>
+    </div>
+    <div class="result">
+      <div class="label">총 섭취 열량</div>
+      <div class="value" id="totalCalories">-</div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. 법률 -->
+<section class="card">
+  <h2>10. 산타가 위반할 수도 있는 법률</h2>
+  <p class="description">
+    산타의 행동이 실제 대한민국 법률에 적용된다고 가정했을 때 검토할 수 있는 항목이다.
+    실제 위법 여부는 구체적인 사실관계에 따라 달라진다.
+  </p>
+
+  <div class="law">
+    <strong>① 주거침입죄 — 형법 제319조</strong>
+    <p>
+      허락 없이 다른 사람의 주거에 들어갔다면 주거침입죄가 성립할 가능성이 있다.
+      선물을 전달했다는 목적만으로 무조건 허용되는 것은 아니다.
+    </p>
+  </div>
+
+  <div class="law">
+    <strong>② 동물보호법 위반 가능성</strong>
+    <p>
+      루돌프를 과도하게 혹사하거나 적절한 보호·관리를 하지 않는다면
+      동물보호법상 문제가 될 수 있다.
+    </p>
+  </div>
+
+  <div class="law">
+    <strong>③ 개인정보 보호법 위반 가능성</strong>
+    <p>
+      가정의 주소 등 개인정보를 수집하거나 이용하는 과정에서
+      적법한 근거가 없다면 개인정보 보호법 위반 문제가 발생할 수 있다.
+    </p>
+  </div>
+
+  <div class="law">
+    <strong>④ 항공안전법 위반 가능성</strong>
+    <p>
+      썰매가 법률상 항공기 등에 해당하고 항공 관련 규정이 적용되는 상황이라면
+      비행 제한이나 안전 규정 위반 여부를 검토해야 한다.
+    </p>
+  </div>
+
+  <div class="law">
+    <strong>⑤ 출입국관리법 위반 가능성</strong>
+    <p>
+      외국인인 산타가 필요한 입국 절차나 허가 없이 대한민국에 들어왔다면
+      출입국관리법상 문제가 될 수 있다.
+    </p>
+  </div>
+
+  <div class="law">
+    <strong>⑥ 근로기준법 위반 가능성</strong>
+    <p>
+      엘프들이 근로기준법상 근로자에 해당한다면 근로시간, 임금,
+      휴식 및 근로조건 관련 규정이 적용될 수 있다.
+    </p>
+  </div>
+
+  <p class="notice">
+    위 항목은 법률 검토 후보이며, 산타가 실제로 범죄를 저질렀다고 확정하는 내용은 아니다.
+  </p>
+</section>
+
+<!-- 최종 요약 -->
+<section class="card">
+  <h2>📋 최종 수사 결과</h2>
+  <div class="result-grid">
+    <div class="result">
+      <div class="label">총 이동 거리</div>
+      <div class="value" id="summaryDistance">-</div>
+    </div>
+    <div class="result">
+      <div class="label">필요한 평균 속도</div>
+      <div class="value" id="summarySpeed">-</div>
+    </div>
+    <div class="result">
+      <div class="label">선물 총무게</div>
+      <div class="value" id="summaryWeight">-</div>
+    </div>
+    <div class="result">
+      <div class="label">여의도 면적 대비 포장지</div>
+      <div class="value" id="summaryPaper">-</div>
+    </div>
+  </div>
+
+  <div class="comparison" id="finalConclusion">
+    계산 결과를 분석하고 있습니다...
+  </div>
+</section>
+
+<footer>
+  산타 과학수사대 · 모든 수치는 설정한 가정에 따른 단순 계산 결과입니다.
+</footer>
+
+</div>
+
+<script>
+const HOMES = 2280000000;
+const HOURS = 24;
+
+const G = 9.81;
+const SPEED_OF_LIGHT = 299792458;
+const SOUND_SPEED = 343;
+const FIGHTER_SPEED = 300;
+
+const ELEPHANT_MASS = 6000;
+const CONTAINER_VOLUME = 67;
+const POOL_VOLUME = 2500;
+
+const TNT_JOULES_PER_TON = 4.184e9;
+
+// 여의도 면적 (km²)
+const YEOUIDO_AREA = 2.9;
+
+function $(id) {
+  return document.getElementById(id);
+}
+
+function number(id) {
+  return Number($(id).value);
+}
+
+function compact(value) {
+  if (!Number.isFinite(value)) return "계산 불가";
+
+  const abs = Math.abs(value);
+
+  if (abs >= 1e12) {
+    return (value / 1e12).toLocaleString("ko-KR", {
+      maximumFractionDigits: 2
+    }) + "조";
+  }
+
+  if (abs >= 1e8) {
+    return (value / 1e8).toLocaleString("ko-KR", {
+      maximumFractionDigits: 2
+    }) + "억";
+  }
+
+  if (abs >= 1e4) {
+    return (value / 1e4).toLocaleString("ko-KR", {
+      maximumFractionDigits: 2
+    }) + "만";
+  }
+
+  return value.toLocaleString("ko-KR", {
+    maximumFractionDigits: 2
+  });
+}
+
+function fmt(value, unit = "") {
+  if (!Number.isFinite(value)) return "계산 불가";
+
+  return value.toLocaleString("ko-KR", {
+    maximumFractionDigits: 2
+  }) + unit;
+}
+
+function formatEnergy(joules) {
+  if (!Number.isFinite(joules)) return "계산 불가";
+
+  if (joules >= 1e18) {
+    return fmt(joules / 1e18, " EJ");
+  }
+
+  if (joules >= 1e15) {
+    return fmt(joules / 1e15, " PJ");
+  }
+
+  if (joules >= 1e12) {
+    return fmt(joules / 1e12, " TJ");
+  }
+
+  if (joules >= 1e9) {
+    return fmt(joules / 1e9, " GJ");
+  }
+
+  if (joules >= 1e6) {
+    return fmt(joules / 1e6, " MJ");
+  }
+
+  return fmt(joules, " J");
+}
+
+function calculate() {
+  const distance = number("distance");
+  const giftWeight = number("giftWeight");
+  const giftDensity = number("giftDensity");
+  const reindeer = number("reindeer");
+  const stopTime = number("stopTime");
+
+  const productionDays = number("productionDays");
+
+  const paperArea = number("paperArea");
+  const paperDensity = number("paperDensity");
+
+  const cookiesPerHome = number("cookiesPerHome");
+  const cookieCalories = number("cookieCalories");
+  const milkPerHome = number("milkPerHome");
+  const milkCalories = number("milkCalories");
+
+  const values = [
+    distance, giftWeight, giftDensity, reindeer, stopTime,
+    productionDays, paperArea, paperDensity,
+    cookiesPerHome, cookieCalories, milkPerHome, milkCalories
+  ];
+
+  if (values.some(v => !Number.isFinite(v) || v < 0) ||
+      giftDensity <= 0 || reindeer < 1 ||
+      stopTime <= 0 || productionDays <= 0) {
+    $("finalConclusion").textContent =
+      "입력값을 확인해 주세요. 무게, 거리 등은 0 이상이어야 하며 밀도, 루돌프 수, 정지 시간, 생산 기간은 0보다 커야 합니다.";
+    return;
+  }
+
+  // 1. 이동 거리와 속도
+  const totalDistance = HOMES * distance;
+  const totalSeconds = HOURS * 3600;
+  const speedKmPerSecond = totalDistance / totalSeconds;
+  const speedMetersPerSecond = speedKmPerSecond * 1000;
+  const timePerHome = totalSeconds / HOMES;
+
+  $("homes").textContent = compact(HOMES) + " 가정";
+  $("totalDistance").textContent = compact(totalDistance) + " km";
+  $("speed").textContent = compact(speedKmPerSecond * 3600) + " km/h";
+  $("timePerHome").textContent =
+    fmt(timePerHome * 1000000, " μs");
+
+  // 2. 선물 무게와 부피
+  const totalMass = HOMES * giftWeight;
+  const totalVolume = totalMass / giftDensity;
+
+  $("weight").textContent =
+    fmt(totalMass / 1e9, " 백만 톤");
+
+  $("volume").textContent =
+    compact(totalVolume) + " m³";
+
+  $("truckComparison").textContent =
+    compact(totalMass / 20000) + " 대";
+
+  $("containerComparison").textContent =
+    compact(totalVolume / CONTAINER_VOLUME) + " 개";
+
+  $("poolComparison").textContent =
+    compact(totalVolume / POOL_VOLUME) + " 개";
+
+  // 3. 루돌프가 부담하는 힘
+  const totalForce = totalMass * G;
+  const perReindeerForce = totalForce / reindeer;
+  const elephantEquivalent = totalMass / ELEPHANT_MASS;
+
+  $("force").textContent =
+    compact(totalForce) + " N";
+
+  $("perReindeer").textContent =
+    compact(perReindeerForce) + " N";
+
+  $("elephantComparison").textContent =
+    compact(elephantEquivalent) + " 마리분";
+
+  // 4. 정지 및 운동에너지
+  const acceleration = speedMetersPerSecond / stopTime;
+  const gForce = acceleration / G;
+  const kineticEnergy =
+    0.5 * totalMass * speedMetersPerSecond ** 2;
+
+  const tntTon = kineticEnergy / TNT_JOULES_PER_TON;
+  const brakingForce = totalMass * acceleration;
+
+  $("accel").textContent =
+    compact(acceleration) + " m/s²";
+
+  $("gForce").textContent =
+    compact(gForce) + " g";
+
+  $("kineticEnergy").textContent =
+    formatEnergy(kineticEnergy);
+
+  $("tnt").textContent =
+    compact(tntTon / 1e9) + " 십억 톤";
+
+  $("brakingForce").textContent =
+    compact(brakingForce) + " N";
+
+  // 5. 속도와 소리
+  const soundRatio = speedMetersPerSecond / SOUND_SPEED;
+  const fighterRatio = speedMetersPerSecond / FIGHTER_SPEED;
+  const lightRatio = speedMetersPerSecond / SPEED_OF_LIGHT;
+
+  $("mach").textContent =
+    compact(soundRatio) + " 배";
+
+  $("fighterRatio").textContent =
+    compact(fighterRatio) + " 배";
+
+  $("lightRatio").textContent =
+    fmt(lightRatio * 100, "%");
+
+  $("soundResult").innerHTML =
+    "산타의 속도는 해수면 부근 음속의 <span class='highlight'>" +
+    compact(soundRatio) +
+    "배</span>입니다. 일반적인 항공기의 초음속 비행과는 비교하기 어려운 수준이며, 실제 소음 크기는 이 계산만으로 정할 수 없습니다.";
+
+  // 6. 배송 작업량
+  const giftsPerSecond = HOMES / totalSeconds;
+  const giftsPerMinute = giftsPerSecond * 60;
+
+  $("giftsPerSecond").textContent =
+    compact(giftsPerSecond) + " 개";
+
+  $("giftsPerMinute").textContent =
+    compact(giftsPerMinute) + " 개";
+
+  $("deliveryTime").textContent =
+    fmt(timePerHome * 1000000, " μs");
+
+  // 7. 생산량
+  const giftsPerDay = HOMES / productionDays;
+  const productionPerSecond =
+    HOMES / (productionDays * 86400);
+
+  $("giftsPerDay").textContent =
+    compact(giftsPerDay) + " 개";
+
+  $("productionPerSecond").textContent =
+    fmt(productionPerSecond, " 개");
+
+  // 8. 포장지
+  const paperTotalArea = HOMES * paperArea;
+  const paperTotalMass =
+    paperTotalArea * paperDensity / 1000;
+
+  const paperAreaKm2 = paperTotalArea / 1e6;
+  const yeouidoRatio = paperAreaKm2 / YEOUIDO_AREA;
+
+  $("paperTotalArea").textContent =
+    compact(paperTotalArea) + " m²";
+
+  $("paperTotalMass").textContent =
+    fmt(paperTotalMass / 1e9, " 백만 톤");
+
+  $("paperComparison").innerHTML =
+    "포장지 총면적은 약 <span class='highlight'>" +
+    fmt(paperAreaKm2, " km²") +
+    "</span>입니다. 이는 <span class='highlight'>여의도 면적의 약 " +
+    fmt(yeouidoRatio, "배") +
+    "</span>에 해당합니다.";
+
+  // 9. 간식
+  const totalCookies = HOMES * cookiesPerHome;
+  const totalMilkMl = HOMES * milkPerHome;
+  const totalMilkLitres = totalMilkMl / 1000;
+
+  const cookieTotalCalories =
+    totalCookies * cookieCalories;
+
+  const milkTotalCalories =
+    totalMilkMl / 100 * milkCalories;
+
+  const totalCalories =
+    cookieTotalCalories + milkTotalCalories;
+
+  $("totalCookies").textContent =
+    compact(totalCookies) + " 개";
+
+  $("totalMilk").textContent =
+    compact(totalMilkLitres) + " L";
+
+  $("totalCalories").textContent =
+    compact(totalCalories) + " kcal";
+
+  // 10. 최종 요약
+  $("summaryDistance").textContent =
+    compact(totalDistance) + " km";
+
+  $("summarySpeed").textContent =
+    compact(speedKmPerSecond * 3600) + " km/h";
+
+  $("summaryWeight").textContent =
+    fmt(totalMass / 1e9, " 백만 톤");
+
+  $("summaryPaper").textContent =
+    "여의도 면적의 약 " + fmt(yeouidoRatio, "배");
+
+  $("finalConclusion").innerHTML =
+    "산타는 24시간 동안 약 <span class='highlight'>" +
+    compact(HOMES) +
+    " 가정</span>에 선물을 전달해야 합니다. " +
+    "이를 위해서는 평균 <span class='highlight'>" +
+    compact(speedKmPerSecond * 3600) +
+    " km/h</span>의 속도가 필요하며, " +
+    "포장지 면적은 <span class='highlight'>여의도 면적의 약 " +
+    fmt(yeouidoRatio, "배") +
+    "</span>에 해당합니다.";
+}
+
+// 모든 입력값 변경 시 자동 계산
+document.querySelectorAll("input").forEach(input => {
+  input.addEventListener("input", calculate);
+});
+
+// 처음 페이지를 열었을 때 계산
+calculate();
+</script>
+
+</body>
+</html>
